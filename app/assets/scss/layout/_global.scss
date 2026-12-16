@@ -1,0 +1,136 @@
+@use 'reset';
+
+html {
+  font-size: var(--baseFont);
+  scroll-padding-top: calc(var(--headerHeight) + 2rem);
+}
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fontSecondary);
+  color: var(--black-700);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: normal;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  &.no-scroll {
+    overflow: hidden;
+  }
+  #__nuxt,
+  #__layout,
+  #app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+  }
+  li {
+    font-size: inherit;
+    &[data-list='bullet'] {
+      list-style-type: disc;
+    }
+    &[data-list='ordered'] {
+      list-style-type: auto;
+    }
+  }
+  b,
+  strong,
+  .bold {
+    font-weight: bold;
+  }
+  // Couleurs utilisées par les directives v-si-background-color (b-xxx) et v-si-color (c-xxx)
+  // TODO Mouv'Enfants : adapter la liste aux couleurs de la maquette
+  $colors: (
+    'white-100': var(--black-700),
+    'white-300': var(--black-700),
+    'black-700': var(--white-300),
+    'black-900': var(--white-300),
+  );
+  @each $name, $text in $colors {
+    .b-#{$name} {
+      background-color: var(--#{$name});
+      color: $text;
+    }
+    .c-#{$name} {
+      color: var(--#{$name});
+    }
+  }
+  // Style
+  i,
+  .italic {
+    font-style: italic;
+  }
+  .invisible {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .small {
+    font-size: 0.7rem;
+  }
+  // Titres
+  h1,
+  h2 {
+    font-family: var(--fontPrimary);
+  }
+  h1,
+  &.h1 {
+    font-size: 2.4rem;
+    line-height: 2.4rem;
+    @media screen and (max-width: 720px) {
+      font-size: 2rem;
+      line-height: 2rem;
+    }
+  }
+  h2,
+  &.h2 {
+    font-size: 2rem;
+    line-height: 2rem;
+    margin-bottom: 1.2rem;
+    @media screen and (max-width: 720px) {
+      font-size: 2rem;
+    }
+  }
+  h3,
+  &.h3,
+  h4,
+  h5,
+  h6 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    @media screen and (max-width: 720px) {
+      font-size: 1rem;
+    }
+  }
+  /* Grid */
+  @for $i from 1 through 12 {
+    .grid-#{$i} {
+      grid-template-columns: var(--grid-#{$i});
+    }
+  }
+  // Responsive
+  .hide-mobile {
+    @media screen and (max-width: 720px) {
+      display: none !important;
+    }
+  }
+  .show-mobile {
+    display: none !important;
+    @media screen and (max-width: 720px) {
+      display: flex !important;
+    }
+  }
+  .hide-tablet {
+    @media screen and (max-width: 1100px) {
+      display: none !important;
+    }
+  }
+  .show-tablet {
+    display: none !important;
+    @media screen and (max-width: 1100px) {
+      display: flex !important;
+    }
+  }
+}

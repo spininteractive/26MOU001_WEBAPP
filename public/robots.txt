@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /search
+Allow: /
+
+# TODO : mettre le domaine de prod
+# Sitemap: https://www.mouvenfants.fr/sitemap.xml

@@ -1,0 +1,88 @@
+@use 'sass:list';
+@use 'sass:selector';
+
+// Permet de savoir si le parent principal à une class
+@mixin parent-has-class($class) {
+  @each $selector in & {
+    $l: list.length($selector) + 1;
+    $path: '';
+    @for $i from 1 to $l {
+      @if ($i == 1) {
+        $path: #{selector.unify(list.nth($selector, $i), $class)};
+      } @else {
+        $path: list.append($path, list.nth($selector, $i));
+      }
+    }
+    @at-root #{$path} {
+      @content;
+    }
+  }
+}
+
+// Permet de savoir si le parent principal à un tag
+@mixin parent-has-tag($tag, $j: 1) {
+  @each $selector in & {
+    $l: list.length($selector) + 1;
+    $path: '';
+    @for $i from 1 to $l {
+      @if ($i == $j) {
+        $path: #{selector.unify($tag, list.nth($selector, $i))};
+      } @else {
+        $path: list.append($path, list.nth($selector, $i));
+      }
+    }
+    @at-root #{$path} {
+      @content;
+    }
+  }
+}
+
+// Définir les typographies
+@mixin font-face($name, $path, $weight: null, $style: null, $type: 'typo') {
+  @if ($type == 'no_svg') {
+    @font-face {
+      font-family: $name;
+      font-style: $style;
+      font-weight: $weight;
+      font-display: swap;
+      src:
+        url('#{$path}.eot') format('embedded-opentype'),
+        url('#{$path}.woff2') format('woff2'),
+        url('#{$path}.woff') format('woff'),
+        url('#{$path}.ttf') format('truetype');
+    }
+  } @else if ($type == 'typo') {
+    @font-face {
+      font-family: $name;
+      font-style: $style;
+      font-weight: $weight;
+      font-display: swap;
+      src:
+        url('#{$path}.eot') format('embedded-opentype'),
+        url('#{$path}.woff2') format('woff2'),
+        url('#{$path}.woff') format('woff'),
+        url('#{$path}.ttf') format('truetype'),
+        url('#{$path}.svg') format('svg');
+    }
+  } @else if ($type == 'no_woff2') {
+    @font-face {
+      font-family: $name;
+      font-style: $style;
+      font-weight: $weight;
+      font-display: swap;
+      src:
+        url('#{$path}.eot') format('embedded-opentype'),
+        url('#{$path}.woff') format('woff'),
+        url('#{$path}.ttf') format('truetype'),
+        url('#{$path}.svg') format('svg');
+    }
+  } @else if ($type == 'only_woff') {
+    @font-face {
+      font-family: $name;
+      font-style: $style;
+      font-weight: $weight;
+      font-display: swap;
+      src: url('#{$path}.woff') format('woff');
+    }
+  }
+}

@@ -1,0 +1,53 @@
+// TODO Mouv'Enfants : remplacer les valeurs par celles de la maquette.
+// Les noms des variables sont ceux de Nordique : les composants SI* les utilisent.
+:root {
+  // FONTS
+  --fontPrimary: sans-serif;
+  --fontSecondary: sans-serif;
+  --iconsFont: 'Icons', sans-serif;
+  --baseFont: 20px;
+
+  // GLOBAL
+  // Transition
+  --cubicBezier: cubic-bezier(0.65, 0.005, 0.35, 0.995);
+
+  // Wrapper
+  --wrapper: 97%;
+
+  // Header
+  --headerHeight: 5rem;
+  --uponHeaderHeight: 0rem;
+  --footerHeight: 10rem;
+
+  // Colors
+  --white-100: #ffffff;
+  --white-300: #f5f6f7;
+  --grey-300: #e5e5e5;
+  --grey-500: #a3a3a3;
+  --black-700: #283842;
+  --black-900: #1a2023;
+
+  // Border radius
+  --borderRadius-xss: 0.1rem;
+  --borderRadius-xs: 0.2rem;
+  --borderRadius-sm: 0.4rem;
+
+  --wrapperPaddingVertical: 4rem;
+  --wrapperPaddingHorizontal: 1.2rem;
+
+  // Grid
+  @for $i from 1 through 12 {
+    --grid-#{$i}: repeat(#{$i}, 1fr);
+  }
+
+  @media screen and (max-width: 720px) {
+    --wrapperPaddingHorizontal: 1rem;
+    --wrapper: 100%;
+    --baseFont: 22px;
+  }
+
+  // Documentation pour le responsive :
+  // Grand écran : 1190px
+  // Tablet : 1100px
+  // Mobile : 720px
+}
