@@ -18,7 +18,14 @@ export default defineNuxtConfig({
     '/_nuxt/**': {
       headers: { 'cache-control': 'public, max-age=31536000, immutable' },
     },
-    // TODO : activer le cache SWR une fois le site en place (comme Nordique)
+    // La prévisualisation ne doit jamais être mise en cache ni indexée
+    '/preview': {
+      headers: {
+        'cache-control': 'no-store, private',
+        'x-robots-tag': 'noindex, nofollow',
+      },
+    },
+    // TODO : activer le cache SWR une fois le site en place
     // '/': { swr: 3600 },
   },
 
